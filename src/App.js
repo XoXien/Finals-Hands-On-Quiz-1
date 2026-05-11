@@ -13,11 +13,9 @@ function App() {
         if (!response.ok) {
           throw new Error("Failed to fetch data");
         }
-
         const data = await response.json();
-        setUsers(data);
+        setUsers(data.slice(0, 5));
         setLoading(false);
-
       } catch (err) {
         setError(err.message);
         setLoading(false);
